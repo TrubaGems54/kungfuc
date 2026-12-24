@@ -1,0 +1,56 @@
+﻿@page "/renthub"
+@using BusinessLayer
+@using Entities
+@rendermode InteractiveServer
+
+@inject NavigationManager navigationManager
+@inject RentalService rentalService
+
+<h3>RentHub</h3>
+<a href="/add" class="btn btn-primary">Add Rental</a>
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>Customer</th>
+			<th>Car Model</th>
+			<th>Start Date</th>
+			<th>Days</th>
+			<th>Price Per Day</th>
+			<th>Total</th>
+			<th>Delete</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach(var rental in rentals)
+		{
+			<tr>
+				<td>@rental.Customer</td>
+				<td>@rental.CarModel</td>
+				<td>@rental.StartDate.ToString("yyyy-MM-dd")</td>
+				<td>@rental.Days</td>
+				<td>@rental.PricePerDay.ToString("C")</td>
+				<td>@rentalService.CalculateTotal(rental).ToString("C")</td>
+				<td>
+					<button class="btn btn-danger" @onclick="()=>DeleteRental(rental.IdRental)">Delete</button>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+<p>@rentalService.CalculateRevenue(rentals);
+</p>
+
+@code {
+	List<Rental> rentals = new List<Rental>();
+
+	protected override void OnInitialized()
+	{
+		rentals = rentalService.GetAllRental();
+	}
+	private void DeleteRental(int id)
+	{
+		rentalService.Delete(id);
+		OnInitialized();
+	}
+}

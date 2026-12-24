@@ -1,0 +1,9 @@
+CREATE TABLE [dbo].[Rentals]
+(
+	[IdRental] INT IDENTITY(1,1) NOT NULL PRIMARY KEY, 
+    [Customer] NVARCHAR(100) NOT NULL, 
+    [CarModel] NVARCHAR(50) NOT NULL, 
+    [StartDate] DATETIME2 NOT NULL, 
+    [Days] INT NOT NULL, 
+    [PricePerDay] DECIMAL(10, 2) NOT NULL
+)

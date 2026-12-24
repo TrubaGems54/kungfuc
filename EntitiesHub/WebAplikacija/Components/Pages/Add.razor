@@ -1,0 +1,49 @@
+﻿@page "/add"
+@using BusinessLayer
+@using Entities
+@rendermode InteractiveServer
+@inject NavigationManager navigationManager
+@inject RentalService rentalService
+<h3>Add</h3>
+
+<div class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input class="form-control" placeholder="Customer" @bind="newRental.Customer" />
+    </div>
+    <div class="col-md-2">
+        <input class="form-control" placeholder="CarModel" @bind="newRental.CarModel" />
+    </div>
+    <div class="col-md-2">
+        <input class="form-control" type="datetime" placeholder="StartDate" @bind="newRental.StartDate" />
+    </div>
+    <div class="col-md-2">
+        <input class="form-control" type="number" placeholder="Days" @bind="newRental.Days" />
+    </div>
+    <div class="col-md-2">
+        <input class="form-control" type="number" placeholder="PricePerDay" @bind="newRental.PricePerDay" />
+    </div>
+
+    <div class="col-md-2">
+        <button class="btn btn-primary" @onclick="SaveRental">Dodaj</button>
+    </div>
+</div>
+
+@code {
+    private Rental newRental = new Rental
+		{
+			StartDate = DateTime.Now,
+			Days = 1,
+		};
+
+    private void SaveRental()
+    {
+        try{
+            rentalService.AddRental(newRental);
+            navigationManager.NavigateTo("/renthub");
+        }
+        catch
+        {
+            
+        }
+    }
+}
